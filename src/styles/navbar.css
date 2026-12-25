@@ -1,0 +1,469 @@
+/* ==========================================================================
+   Luxury Jewellery Single-Row Navbar
+   Reveals smoothly when the shop nameboard scene enters the frame sequence
+   ========================================================================== */
+
+:root {
+  --nav-height: 60px;
+  --nav-height-mobile: 56px;
+  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --nav-ink: #f6efe2;
+  --nav-ink-muted: rgba(246, 239, 226, 0.84);
+  --nav-gold: #d8b772;
+  --nav-glass: rgba(18, 13, 8, 0.58);
+  --nav-border: rgba(216, 183, 114, 0.26);
+}
+
+.luxury-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  z-index: 100;
+  background-color: var(--nav-glass);
+  border-bottom: 1px solid var(--nav-border);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  transition:
+    opacity 0.52s var(--nav-ease),
+    transform 0.52s var(--nav-ease),
+    visibility 0.52s var(--nav-ease),
+    background-color 0.42s var(--nav-ease),
+    border-color 0.42s var(--nav-ease);
+  will-change: opacity, transform;
+}
+
+/* Completely hidden before the shop nameboard scene */
+.luxury-nav--hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+/* Smoothly revealed once the shop nameboard enters the sequence */
+.luxury-nav--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Keep toggle clean over the full-screen mobile menu drawer */
+.luxury-nav--menu-open {
+  background-color: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.luxury-nav__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Right-side utility icons (Favorites & Cart + mobile toggle) */
+.luxury-nav__utilities {
+  position: absolute;
+  right: clamp(1rem, 3.5vw, 3.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.luxury-nav__icon-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--nav-ink-muted);
+  font-size: 1.02rem;
+  text-decoration: none;
+  transition: color 0.3s var(--nav-ease), transform 0.25s var(--nav-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.luxury-nav__icon-btn:hover,
+.luxury-nav__icon-btn:focus-visible {
+  color: var(--nav-ink);
+  outline: none;
+}
+
+.luxury-nav__icon-btn:focus-visible {
+  outline: 1px solid var(--nav-gold);
+  outline-offset: 2px;
+}
+
+.luxury-nav__icon-btn.has-items,
+.luxury-nav__icon-btn.is-active {
+  color: var(--nav-gold);
+}
+
+.luxury-nav__badge {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  min-width: 15px;
+  height: 15px;
+  padding-inline: 3px;
+  border-radius: 999px;
+  background-color: var(--nav-gold);
+  color: #1c150c;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.56rem;
+  font-weight: 600;
+  line-height: 15px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Single horizontal row with equal spacing and no wrapping */
+.luxury-nav__list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.75rem, 4vw, 3.75rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.luxury-nav__item {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.luxury-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 0.45rem;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--nav-ink-muted);
+  transition: color 0.34s var(--nav-ease);
+  cursor: pointer;
+}
+
+/* Center-expanding champagne gold hairline underline */
+.luxury-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.1rem;
+  height: 1px;
+  background-color: var(--nav-gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition:
+    transform 0.38s var(--nav-ease),
+    opacity 0.3s var(--nav-ease);
+}
+
+.luxury-nav__link:hover,
+.luxury-nav__link:focus-visible {
+  color: var(--nav-ink);
+  outline: none;
+}
+
+.luxury-nav__link:hover::after,
+.luxury-nav__link:focus-visible::after {
+  transform: scaleX(1);
+  opacity: 0.8;
+}
+
+.luxury-nav__link--active {
+  color: var(--nav-gold);
+  font-weight: 500;
+}
+
+.luxury-nav__link--active::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.luxury-nav__link:focus-visible {
+  outline: 1px solid var(--nav-gold);
+  outline-offset: 6px;
+}
+
+/* ==========================================================================
+   Minimal Architectural Mobile Toggle (Hidden on Desktop/Tablet)
+   ========================================================================== */
+
+.luxury-nav__toggle {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 7px;
+  z-index: 110;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.luxury-nav__toggle:focus-visible {
+  outline: 1px solid var(--nav-gold);
+  outline-offset: 2px;
+}
+
+.luxury-nav__toggle-line {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background-color: var(--nav-ink);
+  transform-origin: center;
+  transition:
+    transform 0.4s var(--nav-ease),
+    background-color 0.42s var(--nav-ease),
+    width 0.32s var(--nav-ease);
+}
+
+.luxury-nav__toggle-line--bottom {
+  width: 17px;
+  align-self: flex-end;
+  margin-right: 10px;
+}
+
+.luxury-nav__toggle:hover .luxury-nav__toggle-line--bottom {
+  width: 24px;
+}
+
+.luxury-nav__toggle--open .luxury-nav__toggle-line--top {
+  transform: translateY(4px) rotate(45deg);
+  background-color: var(--nav-gold);
+}
+
+.luxury-nav__toggle--open .luxury-nav__toggle-line--bottom {
+  width: 24px;
+  margin-right: 0;
+  align-self: center;
+  transform: translateY(-4px) rotate(-45deg);
+  background-color: var(--nav-gold);
+}
+
+/* ==========================================================================
+   Mobile Full-Screen Luxury Menu Overlay
+   ========================================================================== */
+
+.luxury-nav__drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(16, 12, 8, 0.94);
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.42s var(--nav-ease),
+    visibility 0.42s var(--nav-ease);
+  padding: calc(var(--nav-height-mobile) + 2rem) 2rem 3rem;
+}
+
+.luxury-nav__drawer--open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.luxury-nav__drawer-list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 2.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: min(320px, 82vw);
+  border-top: 1px solid rgba(216, 183, 114, 0.24);
+  border-bottom: 1px solid rgba(216, 183, 114, 0.24);
+}
+
+.luxury-nav__drawer-item {
+  width: 100%;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.42s var(--nav-ease),
+    transform 0.48s var(--nav-ease);
+}
+
+.luxury-nav__drawer--open .luxury-nav__drawer-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.luxury-nav__drawer--open .luxury-nav__drawer-item:nth-child(1) {
+  transition-delay: 0.06s;
+}
+
+.luxury-nav__drawer--open .luxury-nav__drawer-item:nth-child(2) {
+  transition-delay: 0.11s;
+}
+
+.luxury-nav__drawer--open .luxury-nav__drawer-item:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.luxury-nav__drawer--open .luxury-nav__drawer-item:nth-child(4) {
+  transition-delay: 0.21s;
+}
+
+.luxury-nav__drawer--open .luxury-nav__drawer-item:nth-child(5) {
+  transition-delay: 0.26s;
+}
+
+.luxury-nav__drawer-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0.75rem 1.25rem;
+  font-family: 'Cinzel', 'Didot', 'Bodoni MT', Georgia, serif;
+  font-size: clamp(1.05rem, 4.4vw, 1.32rem);
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(246, 239, 226, 0.86);
+  transition: color 0.3s var(--nav-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.luxury-nav__drawer-link::after {
+  content: '';
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 0.55rem;
+  height: 1px;
+  background-color: var(--nav-gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.38s var(--nav-ease);
+}
+
+.luxury-nav__drawer-link:hover,
+.luxury-nav__drawer-link:focus-visible {
+  color: var(--nav-ink);
+  outline: none;
+}
+
+.luxury-nav__drawer-link:hover::after,
+.luxury-nav__drawer-link--active::after {
+  transform: scaleX(1);
+}
+
+.luxury-nav__drawer-link--active {
+  color: var(--nav-gold);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+/* Tablet: keep all five items comfortably on one horizontal row */
+@media (max-width: 1024px) {
+  .luxury-nav__inner {
+    padding-inline: clamp(1rem, 3vw, 2rem);
+    padding-right: clamp(5.5rem, 11vw, 7rem);
+  }
+
+  .luxury-nav__utilities {
+    right: clamp(0.9rem, 2.6vw, 2rem);
+  }
+
+  .luxury-nav__list {
+    gap: clamp(1.1rem, 2.8vw, 2.25rem);
+  }
+
+  .luxury-nav__link {
+    font-size: 0.64rem;
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
+  }
+}
+
+/* Mobile: clean minimal hamburger menu */
+@media (max-width: 767px) {
+  .luxury-nav {
+    height: var(--nav-height-mobile);
+  }
+
+  .luxury-nav__inner {
+    justify-content: flex-end;
+    padding-inline: 0.75rem;
+  }
+
+  .luxury-nav__utilities {
+    position: static;
+    transform: none;
+    gap: 0.25rem;
+  }
+
+  .luxury-nav__list {
+    display: none;
+  }
+
+  .luxury-nav__toggle {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxury-nav,
+  .luxury-nav__link,
+  .luxury-nav__link::after,
+  .luxury-nav__toggle-line,
+  .luxury-nav__drawer,
+  .luxury-nav__drawer-item,
+  .luxury-nav__drawer-link,
+  .luxury-nav__drawer-link::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

@@ -1,0 +1,117 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --studio-bg: #fefefe;
+  --welcome-ink: #1b140c;
+  --welcome-halo: rgba(255, 250, 240, 0.92);
+}
+
+html {
+  background-color: var(--studio-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(154, 120, 62, 0.45) transparent;
+}
+
+body {
+  background-color: var(--studio-bg);
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  font-family: 'Cinzel', 'Didot', 'Bodoni MT', 'Palatino Linotype', Georgia, serif;
+}
+
+body::-webkit-scrollbar {
+  width: 6px;
+}
+
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body::-webkit-scrollbar-thumb {
+  background-color: rgba(154, 120, 62, 0.42);
+  border-radius: 999px;
+}
+
+.cinematic-experience {
+  position: relative;
+  width: 100%;
+  background-color: var(--studio-bg);
+}
+
+.cinematic-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background-color: var(--studio-bg);
+  --frame-left: 0px;
+  --frame-width: 100%;
+  --welcome-top: 6vh;
+}
+
+.cinematic-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.welcome-overlay {
+  position: absolute;
+  top: var(--welcome-top);
+  left: var(--frame-left);
+  width: var(--frame-width);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-inline: 1rem;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 2;
+}
+
+.welcome-title {
+  font-family: 'Cinzel', 'Didot', 'Bodoni MT', 'Palatino Linotype', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(0.88rem, 2.25vw, 2.05rem);
+  line-height: 1.1;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  text-indent: 0.36em;
+  white-space: nowrap;
+  color: var(--welcome-ink);
+  text-shadow:
+    0 0 26px var(--welcome-halo),
+    0 1px 12px rgba(255, 248, 232, 0.85),
+    0 0 4px rgba(255, 255, 255, 0.72);
+  opacity: 0;
+  will-change: opacity, transform, letter-spacing;
+}
+
+/* Tablet refinement */
+@media (max-width: 1024px) {
+  .welcome-title {
+    font-size: clamp(0.85rem, 2.8vw, 1.55rem);
+  }
+}
+
+/* Mobile portrait: keep lettering refined and clear above contained 16:9 frame */
+@media (max-width: 640px) {
+  .welcome-title {
+    font-size: clamp(0.72rem, 3.6vw, 1.05rem);
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+  }
+}

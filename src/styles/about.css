@@ -1,0 +1,278 @@
+/* ==========================================================================
+   Minimal Luxury Editorial — About Page (/about)
+   Palette:
+     Warm Champagne Beige: #F5EFE3
+     Soft Ivory          : #FAF7F0
+     Muted Biscuit       : #E9DDC9
+     Antique Gold        : #B89556
+     Champagne Gold      : #D6BD8B
+     Warm Charcoal       : #39332A
+     Secondary Text      : #817565
+   Pure typography, whitespace, and subtle gold hairlines — zero images.
+   ========================================================================== */
+
+:root {
+  --about-bg: #f5efe3;
+  --about-surface: #faf7f0;
+  --about-gold: #b89556;
+  --about-gold-soft: #d6bd8b;
+  --about-ink: #39332a;
+  --about-ink-muted: #817565;
+  --about-font-display: 'Cinzel', 'Didot', 'Bodoni MT', 'Palatino Linotype', Georgia, serif;
+  --about-font-sans: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.about-page {
+  min-height: 100vh;
+  background-color: var(--about-bg);
+  color: var(--about-ink);
+  font-family: var(--about-font-sans);
+  padding-top: calc(var(--nav-height, 60px) + clamp(2.5rem, 6vw, 4.5rem));
+  padding-bottom: clamp(5rem, 12vw, 9.5rem);
+  overflow-x: clip;
+}
+
+.about-container {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding-inline: clamp(1.35rem, 5vw, 3rem);
+}
+
+/* ==========================================================================
+   Minimal Language Selector (English / தமிழ்)
+   ========================================================================== */
+
+.about-lang-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: clamp(2.5rem, 5.5vw, 4rem);
+}
+
+.about-lang-status {
+  font-family: var(--about-font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--about-ink-muted);
+}
+
+.about-lang-status--error {
+  color: var(--about-ink);
+  opacity: 0.82;
+}
+
+.about-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.about-lang-switch__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.about-lang-switch__btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0.3rem 0.1rem;
+  font-family: var(--about-font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--about-ink-muted);
+  cursor: pointer;
+  transition: color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.about-lang-switch__btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--about-gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s ease;
+}
+
+.about-lang-switch__btn:hover,
+.about-lang-switch__btn:focus-visible {
+  color: var(--about-ink);
+  outline: none;
+}
+
+.about-lang-switch__btn:focus-visible {
+  outline: 1px solid var(--about-gold);
+  outline-offset: 4px;
+}
+
+.about-lang-switch__btn.is-active {
+  color: var(--about-gold);
+  font-weight: 500;
+}
+
+.about-lang-switch__btn.is-active::after {
+  transform: scaleX(1);
+}
+
+.about-lang-switch__btn:disabled {
+  cursor: wait;
+}
+
+.about-lang-switch__sep {
+  font-size: 0.68rem;
+  color: var(--about-gold-soft);
+  user-select: none;
+}
+
+/* ==========================================================================
+   Top Editorial Heading
+   ========================================================================== */
+
+.about-hero {
+  text-align: center;
+  margin-bottom: clamp(3.5rem, 8vw, 6rem);
+}
+
+.about-hero__label {
+  font-family: var(--about-font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+  color: var(--about-gold);
+  margin-bottom: clamp(0.85rem, 2vw, 1.2rem);
+}
+
+.about-hero__title {
+  font-family: var(--about-font-display);
+  font-size: clamp(2.25rem, 5.4vw, 3.85rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  color: var(--about-ink);
+}
+
+.about-hero__ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.95rem;
+  width: min(220px, 55vw);
+  margin: clamp(1.5rem, 3.5vw, 2.25rem) auto 0;
+}
+
+.about-hero__line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--about-gold-soft);
+}
+
+.about-hero__diamond {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--about-gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Three Connected Unnumbered Editorial Paragraphs
+   ========================================================================== */
+
+.about-story {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.25rem, 7vw, 5.5rem);
+  transition: opacity 0.25s ease;
+}
+
+.about-story.is-translating {
+  opacity: 0.62;
+}
+
+.about-chapter {
+  position: relative;
+}
+
+.about-chapter__rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: rgba(214, 189, 139, 0.65);
+  margin-bottom: clamp(1.6rem, 3.2vw, 2.4rem);
+}
+
+.about-chapter__body {
+  display: block;
+}
+
+.about-chapter__text {
+  font-family: var(--about-font-sans);
+  font-size: clamp(0.96rem, 1.35vw, 1.07rem);
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: 0.015em;
+  color: var(--about-ink);
+  max-width: 65ch;
+  margin-inline: auto;
+  text-wrap: pretty;
+}
+
+/* Gentle closing hairline after the third paragraph */
+.about-chapter:last-child::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 1px;
+  background-color: var(--about-gold);
+  opacity: 0.65;
+  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .about-page {
+    padding-top: calc(var(--nav-height-mobile, 56px) + 2rem);
+    padding-bottom: 4.5rem;
+  }
+
+  .about-lang-bar {
+    margin-bottom: 2.25rem;
+  }
+
+  .about-hero {
+    margin-bottom: 2.75rem;
+  }
+
+  .about-story {
+    gap: 2.75rem;
+  }
+
+  .about-chapter__text {
+    font-size: 0.94rem;
+    line-height: 1.88;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero__reveal,
+  .about-chapter__rule,
+  .about-chapter__text {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

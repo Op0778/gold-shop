@@ -1,0 +1,323 @@
+/* ==========================================================================
+   Light Luxury Gold — Horizontal Scroll-Driven Collections Showcase
+   Palette:
+     Warm Champagne Beige: #F5EFE3
+     Soft Ivory          : #FAF7F0
+     Muted Biscuit       : #E9DDC9
+     Antique Gold        : #B89556
+     Champagne Gold      : #D6BD8B
+     Warm Charcoal       : #39332A
+   ========================================================================== */
+
+:root {
+  --lx-bg-primary: #f5efe3;
+  --lx-bg-secondary: #faf7f0;
+  --lx-surface-alt: #e9ddc9;
+  --lx-gold-primary: #b89556;
+  --lx-gold-secondary: #d6bd8b;
+  --lx-text-main: #39332a;
+
+  --lx-font-display: 'Cinzel', 'Didot', 'Bodoni MT', 'Palatino Linotype', Georgia, serif;
+  --lx-font-sans: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --lx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Section Container & Loading/Empty States
+   ========================================================================== */
+
+.col-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--lx-bg-primary);
+  color: var(--lx-text-main);
+  border-top: 1px solid rgba(184, 149, 86, 0.28);
+  overflow-x: clip;
+}
+
+.col-section--state {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+}
+
+.col-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.col-state__diamond {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--lx-gold-primary);
+  transform: rotate(45deg);
+}
+
+.col-state__text {
+  font-family: var(--lx-font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lx-text-main);
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   Pinned Full-Viewport Stage
+   ========================================================================== */
+
+.col-h-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  background-color: var(--lx-bg-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: calc(var(--nav-height, 60px) + clamp(1.35rem, 3.6vh, 2.75rem));
+  padding-bottom: clamp(1.75rem, 4vh, 3rem);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Minimal Section Heading
+   ========================================================================== */
+
+.col-h-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: 1.5rem;
+  flex-shrink: 0;
+}
+
+.col-h-header__title {
+  font-family: var(--lx-font-display);
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+  color: var(--lx-text-main);
+}
+
+.col-h-header__rule {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background-color: var(--lx-gold-primary);
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   Horizontal Track & Equal-Sized Collection Items
+   ========================================================================== */
+
+.col-h-viewport {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.col-h-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: max-content;
+  gap: clamp(1.75rem, 3.6vw, 3.75rem);
+  padding-inline: clamp(2rem, 6vw, 6.5rem);
+  will-change: transform;
+}
+
+.col-item {
+  flex: 0 0 auto;
+  width: min(clamp(300px, 31vw, 460px), calc(54svh * 8 / 7));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.col-item__link {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.col-item__link:focus-visible {
+  outline: 1.5px solid var(--lx-gold-primary);
+  outline-offset: 8px;
+}
+
+.col-item__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 8 / 7;
+  background-color: var(--lx-bg-secondary);
+  border: 1px solid rgba(214, 189, 139, 0.58);
+  padding: clamp(0.4rem, 0.9vw, 0.7rem);
+  overflow: hidden;
+  transition: border-color 0.42s var(--lx-ease);
+}
+
+.col-item__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  mix-blend-mode: multiply;
+  transition: transform 0.68s var(--lx-ease);
+}
+
+.col-item__placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: var(--lx-surface-alt);
+}
+
+.col-item__name {
+  margin-top: clamp(0.95rem, 1.9vh, 1.45rem);
+  font-family: var(--lx-font-display);
+  font-size: clamp(0.86rem, 1.15vw, 1.06rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--lx-text-main);
+  transition: color 0.36s var(--lx-ease);
+}
+
+/* Minimal luxury hover feedback */
+@media (hover: hover) {
+  .col-item:hover .col-item__frame {
+    border-color: var(--lx-gold-primary);
+  }
+
+  .col-item:hover .col-item__img {
+    transform: scale(1.038);
+  }
+
+  .col-item:hover .col-item__name {
+    color: var(--lx-gold-primary);
+  }
+}
+
+/* ==========================================================================
+   Subtle Horizontal Scroll Progress Hairline
+   ========================================================================== */
+
+.col-h-progress {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding-inline: 1.5rem;
+  flex-shrink: 0;
+}
+
+.col-h-progress__track {
+  width: min(260px, 60vw);
+  height: 1px;
+  background-color: var(--lx-surface-alt);
+  overflow: hidden;
+}
+
+.col-h-progress__fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--lx-gold-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.col-h-all-link {
+  position: relative;
+  font-family: var(--lx-font-sans);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--lx-gold-primary);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(184, 149, 86, 0.4);
+  transition: color 0.3s var(--lx-ease), border-color 0.3s var(--lx-ease);
+}
+
+.col-h-all-link:hover,
+.col-h-all-link:focus-visible {
+  color: var(--lx-text-main);
+  border-bottom-color: var(--lx-gold-primary);
+  outline: none;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+/* Tablet: balanced image size and spacing */
+@media (max-width: 1023px) {
+  .col-h-track {
+    gap: clamp(1.5rem, 3.8vw, 2.5rem);
+    padding-inline: clamp(1.75rem, 5vw, 3.5rem);
+  }
+
+  .col-item {
+    width: min(clamp(280px, 44vw, 390px), calc(52svh * 8 / 7));
+  }
+}
+
+/* Mobile: one hero item framed cleanly with subtle preview of the next */
+@media (max-width: 767px) {
+  .col-h-stage {
+    padding-top: calc(var(--nav-height-mobile, 56px) + 1.5rem);
+    padding-bottom: 1.85rem;
+  }
+
+  .col-h-track {
+    gap: 1.25rem;
+    padding-inline: 11vw;
+  }
+
+  .col-item {
+    width: min(78vw, 330px, calc(50svh * 8 / 7));
+  }
+
+  .col-item__name {
+    font-size: 0.88rem;
+    letter-spacing: 0.22em;
+    text-indent: 0.22em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .col-item__frame,
+  .col-item__img,
+  .col-item__name {
+    transition-duration: 0.01ms !important;
+  }
+}

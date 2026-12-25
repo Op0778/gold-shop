@@ -1,0 +1,445 @@
+/* ==========================================================================
+   Light Champagne Gold — Responsive Global Footer
+   Palette:
+     Warm Champagne Beige: #F5EFE3
+     Soft Ivory          : #FAF7F0
+     Muted Biscuit       : #E9DDC9
+     Antique Gold        : #B89556
+     Champagne Gold      : #D6BD8B
+     Warm Charcoal       : #39332A
+     Secondary Text      : #817565
+   ========================================================================== */
+
+:root {
+  --ft-bg: #faf7f0;
+  --ft-bg-alt: #f5efe3;
+  --ft-surface: #e9ddc9;
+  --ft-gold: #b89556;
+  --ft-gold-soft: #d6bd8b;
+  --ft-ink: #39332a;
+  --ft-ink-secondary: #817565;
+
+  --ft-border: rgba(184, 149, 86, 0.28);
+  --ft-border-soft: rgba(214, 189, 139, 0.55);
+
+  --ft-font-display: 'Cinzel', 'Didot', 'Bodoni MT', 'Palatino Linotype', Georgia, serif;
+  --ft-font-sans: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --ft-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-footer {
+  width: 100%;
+  background-color: var(--ft-bg);
+  color: var(--ft-ink);
+  border-top: 1px solid var(--ft-border);
+  font-family: var(--ft-font-sans);
+  overflow-x: clip;
+}
+
+.site-footer__inner {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: clamp(3.25rem, 6vw, 5rem) clamp(1.25rem, 4vw, 3.5rem) clamp(1.75rem, 3vw, 2.25rem);
+}
+
+/* ==========================================================================
+   Four-Column Desktop Layout
+   ========================================================================== */
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.85fr) minmax(300px, 1.45fr) minmax(195px, 0.9fr) minmax(130px, 0.55fr);
+  gap: clamp(2rem, 3.5vw, 3.75rem);
+  align-items: start;
+}
+
+.site-footer__col {
+  min-width: 0;
+}
+
+/* Column 1: Image-Based Bordered Logo Container */
+.site-footer__logo-link {
+  display: inline-block;
+  width: 100%;
+  max-width: 240px;
+  text-decoration: none;
+}
+
+.site-footer__logo-link:focus-visible {
+  outline: 1.5px solid var(--ft-gold);
+  outline-offset: 6px;
+}
+
+.footer-logo-container {
+  width: 100%;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.6rem;
+  background-color: var(--ft-bg-alt);
+  border: 1px solid var(--ft-gold-soft);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.3s var(--ft-ease);
+}
+
+.site-footer__logo-link:hover .footer-logo-container {
+  border-color: var(--ft-gold);
+}
+
+.footer-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  flex-shrink: 0;
+  /* Scale past the transparent outer margins inside the 3600x2400 PNG canvas
+     so the actual mark fills ~88% of the unchanged bordered container cleanly. */
+  transform: translate(1.6%, -0.6%) scale(1.42);
+  transform-origin: center;
+}
+
+/* Column 2: Main Heading & Contact Info */
+.site-footer__heading {
+  font-family: var(--ft-font-display);
+  font-size: clamp(1.3rem, 2.1vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0.04em;
+  color: var(--ft-ink);
+  margin-bottom: clamp(1.5rem, 2.8vw, 2.1rem);
+  max-width: 19ch;
+}
+
+.site-footer__contact-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.site-footer__subheading {
+  font-family: var(--ft-font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ft-gold);
+  margin-bottom: 0.72rem;
+}
+
+.site-footer__contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.site-footer__contact-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.site-footer__contact-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ft-ink);
+  flex-shrink: 0;
+  min-width: 3.1rem;
+}
+
+.site-footer__contact-value {
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: var(--ft-ink-secondary);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.26s var(--ft-ease);
+}
+
+.site-footer__contact-value:hover,
+.site-footer__contact-value:focus-visible {
+  color: var(--ft-gold);
+  outline: none;
+}
+
+/* Strictly keep phone numbers on a single line — never break mid-number */
+.site-footer__nowrap {
+  white-space: nowrap;
+}
+
+.site-footer__email {
+  white-space: nowrap;
+}
+
+.site-footer__contact-item--email {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.site-footer__contact-item--email::-webkit-scrollbar {
+  display: none;
+}
+
+/* Column 3: Company / Quick Links */
+.site-footer__links-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+}
+
+.site-footer__link {
+  position: relative;
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ft-ink-secondary);
+  text-decoration: none;
+  transition: color 0.26s var(--ft-ease);
+}
+
+.site-footer__link:hover,
+.site-footer__link:focus-visible {
+  color: var(--ft-gold);
+  outline: none;
+}
+
+/* Column 4: Follow Us */
+.site-footer__social-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.site-footer__social-link {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ft-bg-alt);
+  border: 1px solid var(--ft-border-soft);
+  color: var(--ft-ink);
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition:
+    background-color 0.28s var(--ft-ease),
+    border-color 0.28s var(--ft-ease),
+    color 0.28s var(--ft-ease),
+    transform 0.28s var(--ft-ease);
+}
+
+a.site-footer__social-link:hover,
+a.site-footer__social-link:focus-visible {
+  background-color: var(--ft-gold);
+  border-color: var(--ft-gold);
+  color: var(--ft-bg);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.site-footer__social-link.is-placeholder {
+  opacity: 0.72;
+  cursor: default;
+}
+
+/* ==========================================================================
+   Bottom Copyright Row
+   ========================================================================== */
+
+.site-footer__bottom {
+  margin-top: clamp(2.75rem, 5vw, 3.75rem);
+  padding-top: clamp(1.15rem, 2.5vw, 1.5rem);
+  border-top: 1px solid var(--ft-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.site-footer__copyright,
+.site-footer__powered {
+  font-size: 0.74rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--ft-ink-secondary);
+}
+
+/* ==========================================================================
+   Minimal Policy / Careers Placeholder Page
+   ========================================================================== */
+
+.policy-placeholder-page {
+  min-height: 62vh;
+  background-color: var(--ft-bg-alt);
+  color: var(--ft-ink);
+  padding-top: calc(var(--nav-height, 60px) + clamp(3.5rem, 8vw, 6rem));
+  padding-bottom: clamp(4rem, 9vw, 6.5rem);
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--ft-font-sans);
+}
+
+.policy-placeholder-container {
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.policy-placeholder__label {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  color: var(--ft-gold);
+}
+
+.policy-placeholder__title {
+  font-family: var(--ft-font-display);
+  font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--ft-ink);
+}
+
+.policy-placeholder__rule {
+  width: 48px;
+  height: 1px;
+  background-color: var(--ft-gold-soft);
+}
+
+.policy-placeholder__text {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--ft-ink-secondary);
+}
+
+.policy-placeholder__link {
+  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ft-gold);
+}
+
+.policy-placeholder__link:hover {
+  color: var(--ft-ink);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+/* Tablet: intelligent 2-column grid with generous breathing room */
+@media (max-width: 1120px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 3rem;
+  }
+
+  .site-footer__heading {
+    max-width: none;
+  }
+
+  .site-footer__email {
+    font-size: 0.8rem;
+  }
+}
+
+/* Mobile: clean single-column stack */
+@media (max-width: 639px) {
+  .site-footer__inner {
+    padding: 2.75rem 1.25rem 1.75rem;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .site-footer__logo-link {
+    max-width: 220px;
+  }
+
+  .footer-logo-container {
+    height: 80px;
+    padding: 0.4rem 0.55rem;
+  }
+
+  .footer-logo {
+    max-height: none;
+  }
+
+  .site-footer__heading {
+    font-size: 1.35rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .site-footer__contact-item {
+    gap: 0.45rem;
+  }
+
+  .site-footer__contact-label {
+    min-width: 2.85rem;
+    font-size: 0.8rem;
+  }
+
+  .site-footer__contact-value {
+    font-size: 0.82rem;
+  }
+
+  .site-footer__email {
+    font-size: clamp(0.68rem, 3.3vw, 0.8rem);
+  }
+
+  .site-footer__links-list {
+    gap: 0.65rem;
+  }
+
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .footer-logo-container,
+  .site-footer__contact-value,
+  .site-footer__link,
+  .site-footer__social-link {
+    transition-duration: 0.01ms !important;
+  }
+}
